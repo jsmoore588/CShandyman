@@ -255,10 +255,12 @@
   .placeholder-ctas { display: flex; flex-wrap: wrap; gap: var(--sp-4); justify-content: center; margin-top: var(--sp-8); }
   .simple-list { display: grid; gap: var(--sp-4); margin-top: var(--sp-8); text-align: left; }
   @media (min-width: 640px) { .simple-list.two-col { grid-template-columns: 1fr 1fr; } }
-  .simple-list-item { border: 1px solid var(--border); border-radius: var(--radius-card); padding: var(--sp-4) var(--sp-6); background: #fff; }
-  .simple-list-item a { text-decoration: none; color: var(--ink); font-weight: 700; }
+  .simple-list-item { border: 1px solid var(--border); border-radius: var(--radius-card); padding: var(--sp-4) var(--sp-6); background: #fff; transition: box-shadow .2s ease, transform .2s ease; }
+  .simple-list-item a, .simple-list-item > span { text-decoration: none; color: var(--ink); font-weight: 700; }
   .simple-list-item a:hover { color: var(--teal); }
   .simple-list-item p { font-size: .92rem; color: #55636D; margin: var(--sp-1) 0 0; }
+  .card-link:hover .simple-list-item { box-shadow: var(--shadow-lift); transform: translateY(-2px); }
+  .card-link:hover .simple-list-item > span { color: var(--teal); }
 
   .breadcrumb { font-size: .85rem; margin-bottom: var(--sp-6); color: #6B7A84; }
   .breadcrumb a { color: #6B7A84; text-decoration: underline; }
@@ -834,35 +836,67 @@ const SERVICES = [{
 const AREAS = [{
   slug: "gulfport",
   city: "Gulfport",
-  hook: "Our home base — from Orange Grove to the beach."
+  hook: "Our home base — from Orange Grove to the beach.",
+  framing: "We're based right here in Gulfport — this is home.",
+  neighborhoods: ["Orange Grove", "Bayou View", "Downtown Gulfport", "areas near the beach toward Long Beach"],
+  needs: "From older homes near downtown to newer builds off Highway 49, Gulfport homes deal with everything from humidity-swollen doors to getting ready before hurricane season.",
+  topServices: ["general-repairs", "caulking-sealing", "storm-prep", "carpentry"]
 }, {
   slug: "biloxi",
   city: "Biloxi",
-  hook: "Casino-district condos to family homes."
+  hook: "Casino-district condos to family homes.",
+  framing: "We're a short drive from Biloxi and out there regularly.",
+  neighborhoods: ["Point Cadet", "Back Bay", "the casino-district condo towers", "Woolmarket"],
+  needs: "Biloxi's mix of condos and family homes near the water means a lot of caulking, sealing, and humidity-related repairs, plus the usual carpentry and fixture work.",
+  topServices: ["caulking-sealing", "kitchen-bath", "doors-windows", "tile-flooring"]
 }, {
   slug: "long-beach",
   city: "Long Beach",
-  hook: "Beachfront weather takes a toll — we keep up with it."
+  hook: "Beachfront weather takes a toll — we keep up with it.",
+  framing: "We're just down the road in Long Beach.",
+  neighborhoods: ["the Jones Park area", "beachfront properties along the harbor", "the Espy Ave corridor"],
+  needs: "Beachfront weather takes a toll on Long Beach homes — salt air and humidity mean caulking, sealing, and exterior wood need more frequent attention than further inland.",
+  topServices: ["caulking-sealing", "decks-porches", "storm-prep", "drywall-paint"]
 }, {
   slug: "pass-christian",
   city: "Pass Christian",
-  hook: "Historic homes that need a careful hand."
+  hook: "Historic homes that need a careful hand.",
+  framing: "We're a quick drive over to Pass Christian.",
+  neighborhoods: ["the Historic District", "the live-oak-lined streets near the harbor", "Scenic Drive"],
+  needs: "Pass Christian's historic homes need a careful hand — matching trim, respecting original carpentry, and being honest when a repair calls for a specialist in older construction.",
+  topServices: ["carpentry", "drywall-paint", "doors-windows", "general-repairs"]
 }, {
   slug: "diberville",
   city: "D'Iberville",
-  hook: "Fast-growing north-bay neighborhoods."
+  hook: "Fast-growing north-bay neighborhoods.",
+  framing: "D'Iberville is a straight shot up the highway for us.",
+  neighborhoods: ["the Sangani Blvd growth corridor", "the Promenade area", "newer north-bay neighborhoods"],
+  needs: "D'Iberville's newer construction still needs the same honest maintenance — mounting, small repairs, and fixture work as families settle into new builds.",
+  topServices: ["mounting-assembly", "general-repairs", "kitchen-bath", "tile-flooring"]
 }, {
   slug: "ocean-springs",
   city: "Ocean Springs",
-  hook: "Character homes east of the bay."
+  hook: "Character homes east of the bay.",
+  framing: "We're a short drive across the bay to Ocean Springs.",
+  neighborhoods: ["the downtown/Government Street area", "East Beach", "the Fort Bayou area"],
+  needs: "Ocean Springs' character homes — often older, with original trim and woodwork — need repairs that respect the existing carpentry, not a one-size-fits-all fix.",
+  topServices: ["carpentry", "drywall-paint", "caulking-sealing", "doors-windows"]
 }, {
   slug: "diamondhead",
   city: "Diamondhead",
-  hook: "Golf-community upkeep and repairs."
+  hook: "Golf-community upkeep and repairs.",
+  framing: "Diamondhead is a bit of a drive, but we make the trip.",
+  neighborhoods: ["the golf course communities", "canal-front homes"],
+  needs: "Diamondhead's golf-community homes and canal-front properties need steady upkeep — exterior repairs, decks, and the caulking and sealing that comes with being this close to the water.",
+  topServices: ["decks-porches", "caulking-sealing", "storm-prep", "general-repairs"]
 }, {
   slug: "saucier",
   city: "Saucier",
-  hook: "Rural properties and outbuildings covered too."
+  hook: "Rural properties and outbuildings covered too.",
+  framing: "Saucier is out a bit further, and we schedule accordingly.",
+  neighborhoods: ["rural properties off Highway 49", "outbuildings and detached structures"],
+  needs: "Saucier's more rural properties often need work on outbuildings and detached structures in addition to the main house — we cover both.",
+  topServices: ["carpentry", "general-repairs", "decks-porches", "mounting-assembly"]
 }];
 const FAQS = [{
   q: "Do you charge for estimates?",
@@ -967,6 +1001,9 @@ function matchRoute(path) {
   const routes = [{
     pattern: [],
     page: "home"
+  }, {
+    pattern: ["why-us"],
+    page: "why-us"
   }, {
     pattern: ["services"],
     page: "services"
@@ -1235,6 +1272,9 @@ const NAV_LINKS = [{
   to: "/",
   label: "Home"
 }, {
+  to: "/why-us",
+  label: "Why Us"
+}, {
   to: "/services",
   label: "Services"
 }, {
@@ -1356,6 +1396,8 @@ function Footer() {
   }, /*#__PURE__*/React.createElement("li", null, /*#__PURE__*/React.createElement(Link, {
     to: "/"
   }, "Home")), /*#__PURE__*/React.createElement("li", null, /*#__PURE__*/React.createElement(Link, {
+    to: "/why-us"
+  }, "Why Us")), /*#__PURE__*/React.createElement("li", null, /*#__PURE__*/React.createElement(Link, {
     to: "/services"
   }, "Services")), /*#__PURE__*/React.createElement("li", null, /*#__PURE__*/React.createElement(Link, {
     to: "/areas"
@@ -2476,25 +2518,33 @@ function AreasHub() {
     className: "eyebrow"
   }, "Where We Work"), /*#__PURE__*/React.createElement("h1", null, "Service Areas"), /*#__PURE__*/React.createElement("p", {
     className: "lead"
-  }, "Serving ", BUSINESS_CONFIG.serviceAreaLabel, "."), /*#__PURE__*/React.createElement("div", {
+  }, "C&S Handyman is a home-based business in Gulfport, Mississippi, serving ", BUSINESS_CONFIG.serviceAreaLabel, ". We don't have branch offices around the coast \u2014 just two people who drive to where the work is."), /*#__PURE__*/React.createElement("div", {
     className: "simple-list two-col"
-  }, AREAS.map(a => /*#__PURE__*/React.createElement("div", {
+  }, AREAS.map(a => /*#__PURE__*/React.createElement(Link, {
+    key: a.slug,
+    to: `/areas/${a.slug}`,
+    className: "card-link"
+  }, /*#__PURE__*/React.createElement("div", {
     className: "simple-list-item",
-    key: a.slug
-  }, /*#__PURE__*/React.createElement(Link, {
-    to: `/areas/${a.slug}`
-  }, a.city), /*#__PURE__*/React.createElement("p", null, a.hook)))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      height: "100%"
+    }
+  }, /*#__PURE__*/React.createElement("span", null, a.city), /*#__PURE__*/React.createElement("p", null, a.hook))))), /*#__PURE__*/React.createElement("div", {
     className: "placeholder-ctas"
   }, /*#__PURE__*/React.createElement(Link, {
     to: "/quote",
     className: "btn btn-primary"
-  }, "Get a Free Estimate"))));
+  }, "Get a Free Estimate"), /*#__PURE__*/React.createElement("a", {
+    href: BUSINESS_CONFIG.phoneHref,
+    className: "btn btn-outline"
+  }, "Call ", BUSINESS_CONFIG.phone))));
 }
 function AreaDetail({
   slug
 }) {
   const area = AREAS.find(a => a.slug === slug);
   if (!area) return /*#__PURE__*/React.createElement(NotFoundRedirect, null);
+  const topServices = (area.topServices || []).map(svcSlug => SERVICES.find(s => s.slug === svcSlug)).filter(Boolean);
   return /*#__PURE__*/React.createElement("main", {
     className: "page"
   }, /*#__PURE__*/React.createElement(Section, null, /*#__PURE__*/React.createElement(Breadcrumb, {
@@ -2509,17 +2559,37 @@ function AreaDetail({
     }]
   }), /*#__PURE__*/React.createElement("div", {
     className: "eyebrow"
-  }, "Service Area"), /*#__PURE__*/React.createElement("h1", null, area.city), /*#__PURE__*/React.createElement("p", {
+  }, "Service Area"), /*#__PURE__*/React.createElement("h1", null, area.city, ", Mississippi"), /*#__PURE__*/React.createElement("p", {
     className: "lead"
-  }, area.hook), /*#__PURE__*/React.createElement("p", {
+  }, area.framing, " ", area.hook), /*#__PURE__*/React.createElement("p", {
+    style: {
+      maxWidth: "680px"
+    }
+  }, area.needs), area.neighborhoods && area.neighborhoods.length > 0 && /*#__PURE__*/React.createElement("p", {
     className: "hint",
     style: {
-      maxWidth: "600px"
+      maxWidth: "680px"
     }
-  }, "We're proud to serve ", area.city, " as part of ", BUSINESS_CONFIG.serviceAreaLabel, ". A dedicated page with local project examples is on the way."), /*#__PURE__*/React.createElement("div", {
+  }, "We regularly work in and around ", area.neighborhoods.join(", "), ".")), /*#__PURE__*/React.createElement(Section, {
+    className: "bg-sand"
+  }, /*#__PURE__*/React.createElement("h2", null, "Services We Do Most in ", area.city), /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-3",
+    style: {
+      marginTop: "24px"
+    }
+  }, topServices.map(s => /*#__PURE__*/React.createElement(ServiceCard, {
+    key: s.slug,
+    s: s
+  })))), /*#__PURE__*/React.createElement(Section, null, /*#__PURE__*/React.createElement("div", {
+    className: "disclaimer",
+    style: {
+      maxWidth: "680px"
+    }
+  }, /*#__PURE__*/React.createElement("strong", null, "A note on scheduling:"), " because we're a two-person team covering all of ", BUSINESS_CONFIG.serviceAreaLabel, ", we're upfront about timing when we serve ", area.city, " \u2014 we'd rather give you an honest date than overpromise and let you down."), /*#__PURE__*/React.createElement("div", {
     className: "placeholder-ctas",
     style: {
-      justifyContent: "flex-start"
+      justifyContent: "flex-start",
+      marginTop: "32px"
     }
   }, /*#__PURE__*/React.createElement(Link, {
     to: "/quote",
@@ -2531,9 +2601,68 @@ function AreaDetail({
 }
 
 /* =========================================================
+   WHY US — positioning pillar
+   ========================================================= */
+function WhyUsPage() {
+  return /*#__PURE__*/React.createElement("main", {
+    className: "page"
+  }, /*#__PURE__*/React.createElement(Section, null, /*#__PURE__*/React.createElement(Breadcrumb, {
+    items: [{
+      to: "/",
+      label: "Home"
+    }, {
+      label: "Why Us"
+    }]
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "eyebrow"
+  }, "The Difference"), /*#__PURE__*/React.createElement("h1", null, "You get the owners, not a crew of subs."), /*#__PURE__*/React.createElement("p", {
+    className: "lead"
+  }, "There's no dispatcher, no rotating crew, no subcontractor you've never met. When C&S shows up, it's Cory and his wife \u2014 the same two people, every time.")), /*#__PURE__*/React.createElement(Section, {
+    className: "bg-sand"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "grid",
+    style: {
+      gridTemplateColumns: "1fr",
+      gap: "48px",
+      maxWidth: "760px"
+    }
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h2", null, "The Owners Do the Work"), /*#__PURE__*/React.createElement("p", null, "\"It's just me and my wife for the most part, so we can pretty much cover it all,\" Cory says. Every job that comes through C&S Handyman Services is handled by the two owners directly \u2014 not handed off to a subcontractor you've never met. That means the person who quotes the job is the same person swinging the hammer.")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h2", null, "Honest to a Fault"), /*#__PURE__*/React.createElement("p", null, "\"If there's anything we can't do, we'll be the first one to let you know. We pride ourselves on being honest and doing quality work.\" That's not a slogan \u2014 it's how a two-person team has to operate. We'd rather tell you a job isn't a fit for us than take your money and do it poorly.")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h2", null, "Built to Last on the Coast"), /*#__PURE__*/React.createElement("p", null, "Gulf Coast humidity, salt air, and storm seasons are hard on a home in ways they aren't further inland. We build that into how we work \u2014 sealing against moisture, treating mold-prone areas before they spread, and prepping homes ahead of hurricane season instead of after the damage is done. See our ", /*#__PURE__*/React.createElement(Link, {
+    to: "/services/caulking-sealing"
+  }, "caulking & sealing"), " and", " ", /*#__PURE__*/React.createElement(Link, {
+    to: "/services/storm-prep"
+  }, "storm prep"), " services for specifics.")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h2", null, "Our Word Is Our Warranty"), BUSINESS_CONFIG.workmanshipGuarantee && BUSINESS_CONFIG.guaranteeText ? /*#__PURE__*/React.createElement("p", null, BUSINESS_CONFIG.guaranteeText) : /*#__PURE__*/React.createElement("p", null, "We don't have fine-print guarantee terms to show you yet. What we can tell you is this: we're a two-person, husband-and-wife team building a business on our name in a community we live in. If something's not right, we want to know \u2014 because doing it right the first time is the whole point of how we operate.")))), /*#__PURE__*/React.createElement("section", {
+    className: "final-cta"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "section"
+  }, /*#__PURE__*/React.createElement("h2", null, "See the difference for yourself."), /*#__PURE__*/React.createElement("p", {
+    className: "lead"
+  }, "Get a free, honest estimate from the people who'll actually do the work."), /*#__PURE__*/React.createElement("div", {
+    className: "final-cta-actions"
+  }, /*#__PURE__*/React.createElement(Link, {
+    to: "/quote",
+    className: "btn btn-primary"
+  }, "Get a Free Estimate"), /*#__PURE__*/React.createElement("a", {
+    href: BUSINESS_CONFIG.phoneHref,
+    className: "btn btn-outline-light"
+  }, /*#__PURE__*/React.createElement(Icon, {
+    name: "phone"
+  }), " Call ", BUSINESS_CONFIG.phone)))));
+}
+
+/* =========================================================
    ABOUT / REVIEWS / GALLERY / FAQ
    ========================================================= */
 function AboutPage() {
+  const values = [{
+    title: "Honesty",
+    text: "We'll tell you straight if something's outside what we do, instead of taking the job anyway."
+  }, {
+    title: "Quality",
+    text: "Cory has been learning trades since he was 16 with the goal of building his own home — that same standard applies to your home."
+  }, {
+    title: "Straight Talk",
+    text: "No upsell, no pressure. Just a clear answer about the work and the cost."
+  }];
   return /*#__PURE__*/React.createElement("main", {
     className: "page"
   }, /*#__PURE__*/React.createElement(Section, null, /*#__PURE__*/React.createElement(Breadcrumb, {
@@ -2561,10 +2690,90 @@ function AboutPage() {
     style: {
       maxWidth: "640px"
     }
-  }, "Today, that same husband-and-wife team runs C&S Handyman Services, serving ", BUSINESS_CONFIG.serviceAreaLabel, "."), /*#__PURE__*/React.createElement("div", {
+  }, "Today, that same husband-and-wife team runs C&S Handyman Services, serving ", BUSINESS_CONFIG.serviceAreaLabel, ".")), /*#__PURE__*/React.createElement(Section, {
+    className: "bg-sand"
+  }, /*#__PURE__*/React.createElement("h2", null, "Meet the Team"), /*#__PURE__*/React.createElement("div", {
+    className: "grid",
+    style: {
+      gridTemplateColumns: "1fr",
+      gap: "24px",
+      maxWidth: "600px"
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "card",
+    style: {
+      display: "flex",
+      flexDirection: "column",
+      alignItems: "center",
+      textAlign: "center",
+      padding: "32px"
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    "aria-hidden": "true",
+    style: {
+      width: "160px",
+      height: "160px",
+      borderRadius: "50%",
+      background: "var(--sand)",
+      border: "2px dashed var(--border)",
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      marginBottom: "16px",
+      color: "#8A7A63",
+      textAlign: "center",
+      fontSize: ".85rem",
+      padding: "12px"
+    }
+  }, /*#__PURE__*/React.createElement(Icon, {
+    name: "camera",
+    style: {
+      width: 32,
+      height: 32
+    }
+  })), /*#__PURE__*/React.createElement("p", {
+    className: "hint",
+    style: {
+      marginBottom: "16px"
+    }
+  }, "OWNER: replace with a real photo of Cory & his wife"), /*#__PURE__*/React.createElement("h3", null, "Cory & His Wife"), /*#__PURE__*/React.createElement("p", null, "Owners & operators \u2014 a genuine husband-and-wife team. When you call C&S, you're talking to one of us, not a dispatcher.")))), /*#__PURE__*/React.createElement(Section, null, /*#__PURE__*/React.createElement("h2", null, "What We Value"), /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-3",
+    style: {
+      marginTop: "24px"
+    }
+  }, values.map(v => /*#__PURE__*/React.createElement("div", {
+    className: "card",
+    key: v.title
+  }, /*#__PURE__*/React.createElement("h3", null, v.title), /*#__PURE__*/React.createElement("p", null, v.text))))), /*#__PURE__*/React.createElement(Section, {
+    className: "bg-sand"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "trust-line",
+    style: {
+      marginTop: 0
+    }
+  }, /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement(Icon, {
+    name: "pin",
+    style: {
+      width: 16,
+      height: 16
+    }
+  }), " Serving ", BUSINESS_CONFIG.serviceAreaLabel), BUSINESS_CONFIG.freeEstimates && /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement(Icon, {
+    name: "check",
+    style: {
+      width: 16,
+      height: 16
+    }
+  }), " Free estimates"), BUSINESS_CONFIG.acceptsCreditCards && /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement(Icon, {
+    name: "card",
+    style: {
+      width: 16,
+      height: 16
+    }
+  }), " Credit cards accepted")), /*#__PURE__*/React.createElement("div", {
     className: "placeholder-ctas",
     style: {
-      justifyContent: "flex-start"
+      justifyContent: "flex-start",
+      marginTop: "24px"
     }
   }, /*#__PURE__*/React.createElement(Link, {
     to: "/quote",
@@ -2698,6 +2907,9 @@ function App() {
   switch (page) {
     case "home":
       content = /*#__PURE__*/React.createElement(Home, null);
+      break;
+    case "why-us":
+      content = /*#__PURE__*/React.createElement(WhyUsPage, null);
       break;
     case "services":
       content = /*#__PURE__*/React.createElement(ServicesHub, null);
