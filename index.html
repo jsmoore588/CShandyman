@@ -29,6 +29,7 @@
     --mobilebar-h: 64px;
   }
   * { box-sizing: border-box; }
+  figure { margin: 0; }
   html { scroll-behavior: smooth; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -78,7 +79,7 @@
   @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
 
   /* Buttons */
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2); min-height: 48px; padding: 0 var(--sp-6); border-radius: var(--radius-pill); font-weight: 700; font-size: 1rem; text-decoration: none; border: 2px solid transparent; cursor: pointer; transition: transform .15s ease, background .15s ease, box-shadow .15s ease; white-space: nowrap; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2); min-height: 48px; padding: var(--sp-2) var(--sp-6); border-radius: var(--radius-pill); font-weight: 700; font-size: 1rem; text-decoration: none; border: 2px solid transparent; cursor: pointer; transition: transform .15s ease, background .15s ease, box-shadow .15s ease; text-align: center; line-height: 1.3; }
   .btn:active { transform: translateY(1px); }
   .btn-primary { background: var(--clay); color: #fff; box-shadow: var(--shadow-card); }
   .btn-primary:hover { background: var(--clay-dark); }
@@ -89,14 +90,20 @@
   .btn-outline-light { background: transparent; color: #fff; border-color: rgba(255,255,255,.6); }
   .btn-outline-light:hover { background: rgba(255,255,255,.15); }
   .btn-block { width: 100%; }
-  .btn-sm { min-height: 40px; padding: 0 var(--sp-4); font-size: .92rem; }
+  .btn-sm { min-height: 44px; padding: 0 var(--sp-4); font-size: .92rem; }
   .btn[disabled] { opacity: .55; cursor: not-allowed; }
 
   .icon { width: 20px; height: 20px; flex-shrink: 0; }
 
+  /* Grid/flex items default to min-width:auto, which lets long select options or captions
+     force their track wider than the viewport. Force them shrinkable instead. */
+  .grid > *, .form-grid > *, .simple-list > *, .steps > *, .contact-methods > *,
+  .trust-grid > *, .footer-inner > *, .size-options > *, .radio-row > *, .checkbox-row > *,
+  .field, .card, select, input, textarea { min-width: 0; }
+
   /* Header */
   .site-header { position: fixed; top: 0; left: 0; right: 0; height: var(--header-h); background: rgba(251,249,245,.96); backdrop-filter: blur(6px); border-bottom: 1px solid var(--border); z-index: 100; }
-  .site-header .inner { max-width: 1200px; margin: 0 auto; height: 100%; padding: 0 var(--sp-4); display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); }
+  .site-header .inner { max-width: 1200px; margin: 0 auto; height: 100%; padding: 0 var(--sp-4); display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); }
   .logo { font-family: 'Fraunces', serif; font-weight: 700; font-size: 1.35rem; color: var(--navy); text-decoration: none; letter-spacing: -.01em; }
   .logo span { color: var(--clay); }
   .desktop-nav { display: none; gap: var(--sp-6); align-items: center; }
@@ -105,7 +112,13 @@
   .header-actions { display: flex; align-items: center; gap: var(--sp-3); }
   .phone-pill { display: none; align-items: center; gap: var(--sp-2); font-weight: 700; color: var(--navy); text-decoration: none; font-size: .95rem; }
   .phone-pill:hover { color: var(--teal); }
-  .menu-toggle { display: inline-flex; background: none; border: 2px solid var(--border); border-radius: 8px; width: 44px; height: 44px; align-items: center; justify-content: center; }
+  .menu-toggle { display: inline-flex; background: none; border: 2px solid var(--border); border-radius: 8px; width: 44px; height: 44px; align-items: center; justify-content: center; flex-shrink: 0; }
+  @media (max-width: 380px) {
+    .site-header .inner { padding: 0 10px; gap: 6px; }
+    .logo { font-size: 1.05rem; }
+    .header-actions { gap: 6px; }
+    .header-actions .btn-sm { padding: 0 var(--sp-3); font-size: .8rem; }
+  }
   @media (min-width: 900px) {
     .desktop-nav { display: flex; }
     .phone-pill { display: inline-flex; }
@@ -916,7 +929,179 @@ const FAQS = [{
 }, {
   q: "What areas do you cover?",
   a: "Gulfport and the Mississippi Gulf Coast — see our Service Areas."
+}, {
+  q: "How much will my job cost?",
+  a: "We don't quote prices sight unseen. Every job starts with a free estimate — we'll look at the work and give you a straight number before anything starts. Our online ballpark tool can give you a rough range in the meantime, but it's not a final price."
+}, {
+  q: "Do you deal with mold or moisture problems?",
+  a: "Yes, within reason — we handle surface-level mold, caulking, and sealing issues that come with Gulf Coast humidity. If a job turns out to be a bigger mold or water-damage problem behind the walls, we'll tell you honestly and point you toward a specialist."
+}, {
+  q: "What if I need to reschedule?",
+  a: "Just give us a call — we're a two-person team, so we don't have a big scheduling system, but we'll work with you to find a new time that works."
+}, {
+  q: "How do I pay you?",
+  a: "We accept credit cards, along with other common payment methods we can go over when we quote your job."
 }];
+
+// Add real reviews here only — never fabricate. Each item: { name, date, text, stars }.
+const REVIEWS = [];
+
+// OWNER: paste your Google review link here so "Leave a Review" sends customers to the real listing.
+const GOOGLE_REVIEW_URL = "";
+
+// OWNER: replace with real photos of your work. Each item supports an optional before/after pair.
+const GALLERY = [{
+  id: "g1",
+  caption: "OWNER: replace with a real project photo (e.g. finished carpentry or trim work)",
+  type: "single"
+}, {
+  id: "g2",
+  caption: "OWNER: replace with a real before/after pair (e.g. caulking & sealing job)",
+  type: "before-after"
+}, {
+  id: "g3",
+  caption: "OWNER: replace with a real project photo (e.g. deck or porch repair)",
+  type: "single"
+}, {
+  id: "g4",
+  caption: "OWNER: replace with a real project photo (e.g. kitchen or bath update)",
+  type: "single"
+}];
+
+/* =========================================================
+   SEO — per-route title / meta description / Open Graph
+   ========================================================= */
+const SITE_URL = "https://www.cshandymanservices.com";
+function getSeoForRoute(page, params) {
+  const base = {
+    title: `${BUSINESS_CONFIG.name} | Gulf Coast Handyman | Free Estimates`,
+    description: `Honest, husband-and-wife handyman service serving ${BUSINESS_CONFIG.serviceAreaLabel}. Free estimates, credit cards accepted.`
+  };
+  switch (page) {
+    case "home":
+      return {
+        title: `Handyman in Gulfport, MS | ${BUSINESS_CONFIG.name}`,
+        description: `The owners do the work. Honest handyman service serving ${BUSINESS_CONFIG.serviceAreaLabel}. Free estimates — call ${BUSINESS_CONFIG.phone}.`
+      };
+    case "why-us":
+      return {
+        title: `Why Choose Us | ${BUSINESS_CONFIG.name}`,
+        description: "You get the owners, not a crew of subs — honest, quality handyman work built for the Gulf Coast."
+      };
+    case "services":
+      return {
+        title: `Handyman Services in Gulfport, MS | ${BUSINESS_CONFIG.name}`,
+        description: `Repairs, carpentry, painting, tile, and more — serving ${BUSINESS_CONFIG.serviceAreaLabel}. Free estimates.`
+      };
+    case "service-detail":
+      {
+        const svc = SERVICES.find(s => s.slug === params.slug);
+        if (!svc) return base;
+        return {
+          title: `${svc.name} in Gulfport, MS | ${BUSINESS_CONFIG.name}`,
+          description: svc.outcome
+        };
+      }
+    case "areas":
+      return {
+        title: `Service Areas | Handyman on the Mississippi Gulf Coast`,
+        description: `Serving ${BUSINESS_CONFIG.serviceAreaLabel}, including Gulfport, Biloxi, Long Beach, and more.`
+      };
+    case "area-detail":
+      {
+        const area = AREAS.find(a => a.slug === params.slug);
+        if (!area) return base;
+        return {
+          title: `Handyman in ${area.city}, MS | ${BUSINESS_CONFIG.name}`,
+          description: `${area.framing} ${area.needs}`
+        };
+      }
+    case "about":
+      return {
+        title: `About Cory Marcel & His Wife | ${BUSINESS_CONFIG.name}`,
+        description: "In construction since 16 — meet the husband-and-wife team behind C&S Handyman Services."
+      };
+    case "quote":
+      return {
+        title: `Free Estimate | ${BUSINESS_CONFIG.name}`,
+        description: "Request a free, honest estimate — no pressure, no call center."
+      };
+    case "contact":
+      return {
+        title: `Contact Us | ${BUSINESS_CONFIG.name}`,
+        description: `Call, text, or request a free estimate. Serving ${BUSINESS_CONFIG.serviceAreaLabel}.`
+      };
+    case "reviews":
+      return {
+        title: `Reviews | ${BUSINESS_CONFIG.name}`,
+        description: "Honest reviews from real customers — no fabricated ratings."
+      };
+    case "gallery":
+      return {
+        title: `Project Gallery | ${BUSINESS_CONFIG.name}`,
+        description: "See examples of our handyman work on the Mississippi Gulf Coast."
+      };
+    case "faq":
+      return {
+        title: `Frequently Asked Questions | ${BUSINESS_CONFIG.name}`,
+        description: "Answers about pricing, scheduling, payment, and more."
+      };
+    default:
+      return base;
+  }
+}
+function useSeo(page, params) {
+  useEffect(() => {
+    const seo = getSeoForRoute(page, params);
+    const fullTitle = seo.title;
+    document.title = fullTitle;
+    function setMeta(selector, attr, value) {
+      let el = document.head.querySelector(selector);
+      if (!el) {
+        el = document.createElement("meta");
+        const nameMatch = selector.match(/\[(name|property)="([^"]+)"\]/);
+        if (nameMatch) el.setAttribute(nameMatch[1], nameMatch[2]);
+        document.head.appendChild(el);
+      }
+      el.setAttribute(attr, value);
+    }
+    setMeta('meta[name="description"]', "content", seo.description);
+    setMeta('meta[property="og:title"]', "content", fullTitle);
+    setMeta('meta[property="og:description"]', "content", seo.description);
+    setMeta('meta[property="og:type"]', "content", "website");
+    const currentHashPath = (window.location.hash || "#/").replace(/^#/, "") || "/";
+    setMeta('meta[property="og:url"]', "content", SITE_URL + "/#" + currentHashPath);
+  }, [page, JSON.stringify(params)]);
+}
+function LocalBusinessSchema() {
+  useEffect(() => {
+    const schema = {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      name: BUSINESS_CONFIG.name,
+      legalName: BUSINESS_CONFIG.legalName,
+      telephone: BUSINESS_CONFIG.phone,
+      url: SITE_URL,
+      priceRange: "$$",
+      areaServed: AREAS.map(a => a.city),
+      openingHoursSpecification: BUSINESS_CONFIG.hours.filter(h => h.open !== "Closed").map(h => ({
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: h.day,
+        opens: h.open,
+        closes: h.close
+      }))
+    };
+    let script = document.getElementById("local-business-schema");
+    if (!script) {
+      script = document.createElement("script");
+      script.type = "application/ld+json";
+      script.id = "local-business-schema";
+      document.head.appendChild(script);
+    }
+    script.textContent = JSON.stringify(schema);
+  }, []);
+  return null;
+}
 
 // OWNER: replace with your real ranges before launch. All numbers below are demo placeholders for the ballpark tool only.
 const QUOTE_ESTIMATE_CONFIG = {
@@ -1510,6 +1695,8 @@ function EstimateForm({
   });
   const [errors, setErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
   const [photo, setPhoto] = useState(null); // { url, name }
   const firstErrorRef = useRef(null);
   const successRef = useRef(null);
@@ -1548,6 +1735,7 @@ function EstimateForm({
   }
   function handleSubmit(e) {
     e.preventDefault();
+    setSubmitError("");
     const errs = validateEstimateForm(values);
     setErrors(errs);
     if (Object.keys(errs).length > 0) {
@@ -1556,7 +1744,16 @@ function EstimateForm({
       if (el) el.focus();
       return;
     }
-    setSubmitted(true);
+    if (typeof navigator !== "undefined" && navigator.onLine === false) {
+      setSubmitError("You appear to be offline. Please check your connection and try again, or call us directly.");
+      return;
+    }
+    setIsSubmitting(true);
+    // Simulated send delay for the demo — connect to email/CRM before launch.
+    window.setTimeout(() => {
+      setIsSubmitting(false);
+      setSubmitted(true);
+    }, 600);
   }
   function handleReset() {
     setValues({
@@ -1570,6 +1767,7 @@ function EstimateForm({
     });
     setErrors({});
     setSubmitted(false);
+    setSubmitError("");
     if (photo) URL.revokeObjectURL(photo.url);
     setPhoto(null);
   }
@@ -1757,13 +1955,21 @@ function EstimateForm({
     alt: `Preview of uploaded photo: ${photo.name}`
   }), /*#__PURE__*/React.createElement("span", {
     className: "hint"
-  }, photo.name)))), /*#__PURE__*/React.createElement("button", {
+  }, photo.name)))), submitError && /*#__PURE__*/React.createElement("p", {
+    className: "error-text",
+    role: "alert",
+    style: {
+      marginTop: "16px"
+    }
+  }, submitError), /*#__PURE__*/React.createElement("button", {
     type: "submit",
     className: "btn btn-primary btn-block",
     style: {
       marginTop: "24px"
-    }
-  }, "Request Free Estimate"), /*#__PURE__*/React.createElement("p", {
+    },
+    disabled: isSubmitting,
+    "aria-busy": isSubmitting
+  }, isSubmitting ? "Sending…" : "Request Free Estimate"), /*#__PURE__*/React.createElement("p", {
     className: "owner-note"
   }, "Demo: submissions display a confirmation only; connect to email/CRM before launch."));
 }
@@ -2148,7 +2354,8 @@ function QuotePage() {
     }
   }
   return /*#__PURE__*/React.createElement("main", {
-    className: "page"
+    className: "page",
+    id: "main"
   }, /*#__PURE__*/React.createElement(Section, null, /*#__PURE__*/React.createElement(Breadcrumb, {
     items: [{
       to: "/",
@@ -2186,7 +2393,8 @@ function QuotePage() {
    ========================================================= */
 function ContactPage() {
   return /*#__PURE__*/React.createElement("main", {
-    className: "page"
+    className: "page",
+    id: "main"
   }, /*#__PURE__*/React.createElement(Section, null, /*#__PURE__*/React.createElement(Breadcrumb, {
     items: [{
       to: "/",
@@ -2315,7 +2523,8 @@ function ServiceCard({
 function ServicesHub() {
   const groupOrder = ["repairs", "remodels"];
   return /*#__PURE__*/React.createElement("main", {
-    className: "page"
+    className: "page",
+    id: "main"
   }, /*#__PURE__*/React.createElement(Section, null, /*#__PURE__*/React.createElement(Breadcrumb, {
     items: [{
       to: "/",
@@ -2362,7 +2571,8 @@ function ServiceDetail({
   if (!service) return /*#__PURE__*/React.createElement(NotFoundRedirect, null);
   const relatedServices = (service.related || []).map(relSlug => SERVICES.find(s => s.slug === relSlug)).filter(Boolean);
   return /*#__PURE__*/React.createElement("main", {
-    className: "page"
+    className: "page",
+    id: "main"
   }, /*#__PURE__*/React.createElement(Section, null, /*#__PURE__*/React.createElement(Breadcrumb, {
     items: [{
       to: "/",
@@ -2506,7 +2716,8 @@ function ServiceDetail({
    ========================================================= */
 function AreasHub() {
   return /*#__PURE__*/React.createElement("main", {
-    className: "page"
+    className: "page",
+    id: "main"
   }, /*#__PURE__*/React.createElement(Section, null, /*#__PURE__*/React.createElement(Breadcrumb, {
     items: [{
       to: "/",
@@ -2546,7 +2757,8 @@ function AreaDetail({
   if (!area) return /*#__PURE__*/React.createElement(NotFoundRedirect, null);
   const topServices = (area.topServices || []).map(svcSlug => SERVICES.find(s => s.slug === svcSlug)).filter(Boolean);
   return /*#__PURE__*/React.createElement("main", {
-    className: "page"
+    className: "page",
+    id: "main"
   }, /*#__PURE__*/React.createElement(Section, null, /*#__PURE__*/React.createElement(Breadcrumb, {
     items: [{
       to: "/",
@@ -2605,7 +2817,8 @@ function AreaDetail({
    ========================================================= */
 function WhyUsPage() {
   return /*#__PURE__*/React.createElement("main", {
-    className: "page"
+    className: "page",
+    id: "main"
   }, /*#__PURE__*/React.createElement(Section, null, /*#__PURE__*/React.createElement(Breadcrumb, {
     items: [{
       to: "/",
@@ -2664,7 +2877,8 @@ function AboutPage() {
     text: "No upsell, no pressure. Just a clear answer about the work and the cost."
   }];
   return /*#__PURE__*/React.createElement("main", {
-    className: "page"
+    className: "page",
+    id: "main"
   }, /*#__PURE__*/React.createElement(Section, null, /*#__PURE__*/React.createElement(Breadcrumb, {
     items: [{
       to: "/",
@@ -2783,9 +2997,44 @@ function AboutPage() {
     className: "btn btn-outline"
   }, "Call ", BUSINESS_CONFIG.phone))));
 }
+function ReviewCard({
+  review
+}) {
+  return /*#__PURE__*/React.createElement("div", {
+    className: "card"
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      gap: "2px",
+      marginBottom: "8px"
+    },
+    "aria-hidden": "true"
+  }, Array.from({
+    length: 5
+  }).map((_, i) => /*#__PURE__*/React.createElement(Icon, {
+    key: i,
+    name: "check",
+    style: {
+      width: 14,
+      height: 14,
+      color: i < review.stars ? "var(--clay)" : "var(--border)"
+    }
+  }))), /*#__PURE__*/React.createElement("p", {
+    style: {
+      marginBottom: "8px"
+    }
+  }, "\"", review.text, "\""), /*#__PURE__*/React.createElement("p", {
+    className: "hint",
+    style: {
+      marginBottom: 0
+    }
+  }, review.name, " \xB7 ", review.date));
+}
 function ReviewsPage() {
+  const hasReviews = REVIEWS.length > 0;
   return /*#__PURE__*/React.createElement("main", {
-    className: "page"
+    className: "page",
+    id: "main"
   }, /*#__PURE__*/React.createElement(Section, null, /*#__PURE__*/React.createElement(Breadcrumb, {
     items: [{
       to: "/",
@@ -2795,14 +3044,27 @@ function ReviewsPage() {
     }]
   }), /*#__PURE__*/React.createElement("div", {
     className: "eyebrow"
-  }, "Honest Reviews"), /*#__PURE__*/React.createElement("h1", null, "Reviews"), /*#__PURE__*/React.createElement("div", {
+  }, "Honest Reviews"), /*#__PURE__*/React.createElement("h1", null, "Reviews"), hasReviews ? /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-3",
+    style: {
+      marginTop: "24px"
+    }
+  }, REVIEWS.map((r, i) => /*#__PURE__*/React.createElement(ReviewCard, {
+    key: i,
+    review: r
+  }))) : /*#__PURE__*/React.createElement("div", {
     className: "reviews-card",
     style: {
       marginTop: "24px"
     }
-  }, /*#__PURE__*/React.createElement("blockquote", null, "\"We're new here, so we don't have a page full of reviews yet \u2014 but we treat every job like it's the one that earns our first.\""), /*#__PURE__*/React.createElement("p", null, "We won't make up reviews or star ratings \u2014 that's not how we do business. Been a customer? We'd genuinely love to hear from you and be our first."), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("blockquote", null, "\"We're new here, so we don't have a page full of reviews yet \u2014 but we treat every job like it's the one that earns our first.\""), /*#__PURE__*/React.createElement("p", null, "We won't make up reviews or star ratings \u2014 that's not how we do business. Been a customer? We'd genuinely love for you to be our first."), /*#__PURE__*/React.createElement("div", {
     className: "reviews-actions"
-  }, /*#__PURE__*/React.createElement("a", {
+  }, GOOGLE_REVIEW_URL ? /*#__PURE__*/React.createElement("a", {
+    className: "btn btn-secondary",
+    href: GOOGLE_REVIEW_URL,
+    target: "_blank",
+    rel: "noopener noreferrer"
+  }, "Leave a Review on Google") : /*#__PURE__*/React.createElement("a", {
     className: "btn btn-secondary",
     href: BUSINESS_CONFIG.phoneHref
   }, /*#__PURE__*/React.createElement(Icon, {
@@ -2812,9 +3074,54 @@ function ReviewsPage() {
     className: "btn btn-outline"
   }, "Get a Free Estimate")))));
 }
+function GalleryItem({
+  item
+}) {
+  const placeholderBox = label => /*#__PURE__*/React.createElement("div", {
+    "aria-hidden": "true",
+    style: {
+      aspectRatio: "4 / 3",
+      background: "var(--sand)",
+      border: "2px dashed var(--border)",
+      borderRadius: "10px",
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      color: "#8A7A63",
+      fontSize: ".8rem",
+      padding: "16px",
+      textAlign: "center"
+    }
+  }, /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement(Icon, {
+    name: "camera",
+    style: {
+      width: 24,
+      height: 24,
+      marginBottom: 8
+    }
+  }), /*#__PURE__*/React.createElement("br", null), label));
+  return /*#__PURE__*/React.createElement("figure", {
+    className: "card",
+    style: {
+      padding: "16px"
+    }
+  }, item.type === "before-after" ? /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "grid",
+      gridTemplateColumns: "1fr 1fr",
+      gap: "8px"
+    }
+  }, placeholderBox("Before"), placeholderBox("After")) : placeholderBox("Project Photo"), /*#__PURE__*/React.createElement("figcaption", {
+    className: "hint",
+    style: {
+      marginTop: "12px"
+    }
+  }, item.caption));
+}
 function GalleryPage() {
   return /*#__PURE__*/React.createElement("main", {
-    className: "page placeholder-page"
+    className: "page",
+    id: "main"
   }, /*#__PURE__*/React.createElement(Section, null, /*#__PURE__*/React.createElement(Breadcrumb, {
     items: [{
       to: "/",
@@ -2823,14 +3130,18 @@ function GalleryPage() {
       label: "Gallery"
     }]
   }), /*#__PURE__*/React.createElement("div", {
-    className: "placeholder-card"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "placeholder-icon"
-  }, /*#__PURE__*/React.createElement(Icon, {
-    name: "camera"
-  })), /*#__PURE__*/React.createElement("h1", null, "Project Gallery"), /*#__PURE__*/React.createElement("p", {
-    className: "lead center"
-  }, "Photos from real jobs on the Gulf Coast are coming soon. In the meantime, ask us for examples relevant to your project when you request your free estimate."), /*#__PURE__*/React.createElement("div", {
+    className: "eyebrow"
+  }, "Our Work"), /*#__PURE__*/React.createElement("h1", null, "Project Gallery"), /*#__PURE__*/React.createElement("p", {
+    className: "lead"
+  }, "Real photos from real jobs on the Gulf Coast are on the way. What you see below are placeholders \u2014 never stock photos passed off as our work."), /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-3",
+    style: {
+      marginTop: "32px"
+    }
+  }, GALLERY.map(item => /*#__PURE__*/React.createElement(GalleryItem, {
+    key: item.id,
+    item: item
+  }))), /*#__PURE__*/React.createElement("div", {
     className: "placeholder-ctas"
   }, /*#__PURE__*/React.createElement(Link, {
     to: "/quote",
@@ -2838,11 +3149,12 @@ function GalleryPage() {
   }, "Get a Free Estimate"), /*#__PURE__*/React.createElement("a", {
     href: BUSINESS_CONFIG.phoneHref,
     className: "btn btn-outline"
-  }, "Call ", BUSINESS_CONFIG.phone)))));
+  }, "Call ", BUSINESS_CONFIG.phone))));
 }
 function FaqPage() {
   return /*#__PURE__*/React.createElement("main", {
-    className: "page"
+    className: "page",
+    id: "main"
   }, /*#__PURE__*/React.createElement(Section, null, /*#__PURE__*/React.createElement(Breadcrumb, {
     items: [{
       to: "/",
@@ -2903,6 +3215,7 @@ function App() {
     page,
     params
   } = matchRoute(path);
+  useSeo(page, params);
   let content;
   switch (page) {
     case "home":
@@ -2948,7 +3261,7 @@ function App() {
     default:
       content = /*#__PURE__*/React.createElement(NotFoundRedirect, null);
   }
-  return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("a", {
+  return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(LocalBusinessSchema, null), /*#__PURE__*/React.createElement("a", {
     href: "#main",
     className: "skip-link"
   }, "Skip to content"), /*#__PURE__*/React.createElement(Header, {
