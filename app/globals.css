@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  --color-charcoal: #14171a;
+  --color-ink: #1f242b;
+  --color-offwhite: #f7f5f2;
+  --color-surface: #ffffff;
+  --color-steel: #5d636c;
+  --color-graphite: #262b31;
+  --color-line: #e3e0da;
+  --color-accent: #1c4e6e;
+  --color-accent-dark: #123448;
+  --color-accent-soft: #e8eef2;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-soft: 0 1px 2px rgba(20, 23, 26, 0.04), 0 8px 24px rgba(20, 23, 26, 0.06);
+  --shadow-lift: 0 4px 8px rgba(20, 23, 26, 0.05), 0 16px 40px rgba(20, 23, 26, 0.09);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Keep scrolled-to content clear of the fixed mobile call/request bar (lg:hidden). */
+@media (max-width: 1023px) {
+  html {
+    scroll-padding-bottom: 5rem;
+  }
+}
+
+body {
+  background: var(--color-offwhite);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
