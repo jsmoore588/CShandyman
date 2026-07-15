@@ -172,8 +172,21 @@
 
   /* Final CTA */
   .final-cta { background: var(--navy); color: #fff; text-align: center; }
+  .final-cta h2, .final-cta h3 { color: #fff; }
   .final-cta .lead { color: #D8E6EC; margin-left: auto; margin-right: auto; }
   .final-cta-actions { display: flex; flex-wrap: wrap; gap: var(--sp-4); justify-content: center; margin-top: var(--sp-8); }
+
+  /* Service detail */
+  .service-group-heading { margin-bottom: 4px; }
+  .trust-line { display: flex; flex-wrap: wrap; gap: var(--sp-6); margin-top: var(--sp-4); font-size: .92rem; color: #45535D; font-weight: 600; }
+  .trust-line span { display: flex; align-items: center; gap: 6px; }
+  .trust-line .icon { color: var(--teal); }
+  .included-list { display: grid; gap: var(--sp-3); margin-top: var(--sp-3); }
+  .included-list li { display: flex; gap: var(--sp-3); align-items: flex-start; }
+  .included-list li .icon { color: var(--success); margin-top: 3px; }
+  .who-list { display: grid; gap: var(--sp-2); margin-top: var(--sp-3); }
+  .who-list li { padding-left: 20px; position: relative; }
+  .who-list li::before { content: "\2022"; position: absolute; left: 0; color: var(--clay); font-weight: 700; }
 
   /* Footer */
   .site-footer { background: var(--ink); color: #C9D2D6; padding: var(--sp-16) var(--sp-6) var(--sp-8); }
@@ -633,46 +646,190 @@ const BUSINESS_CONFIG = {
   }],
   pricesAreEstimatesOnly: true
 };
+const SERVICE_GROUPS = {
+  repairs: "Repairs & Handyman",
+  remodels: "Remodels & Upgrades"
+};
 const SERVICES = [{
   slug: "general-repairs",
   name: "Home Repairs & Honey-Do Lists",
-  blurb: "The odd jobs you keep putting off, done right the first time."
+  blurb: "The odd jobs you keep putting off, done right the first time.",
+  group: "repairs",
+  outcome: "Your list of small nagging fixes gets done properly, often in one visit, without waiting weeks on a contractor who only takes big jobs.",
+  whatsIncluded: ["Fixing leaky faucets, running toilets, and loose fixtures", "Patching holes, squeaky doors, and stuck drawers", "Replacing worn hardware, hinges, and small fixtures", "Knocking out your whole honey-do list in one visit when we can"],
+  whoItsFor: ["You've had a list of little things piling up for months", "You don't want to call five different specialists for five small jobs", "You just need someone reliable to show up and get it done"],
+  howWeDoIt: ["Walk the list with you so nothing gets missed", "Tackle the jobs in the order that makes the most sense", "Point out anything that needs a bigger fix before it becomes one", "Clean up after ourselves before we leave"],
+  gulfCoastNote: "Gulf Coast humidity swells wood doors and drawers more than most places — we account for that when we fix them so they don't stick again next summer.",
+  faqs: [{
+    q: "Can you really do a whole list in one visit?",
+    a: "Often, yes — smaller items get grouped together efficiently. If it's a long list, we'll be upfront about how many visits it'll take."
+  }, {
+    q: "Is there a minimum job size?",
+    a: "No minimum — we'll take on the small stuff a lot of contractors turn away."
+  }],
+  related: ["carpentry", "mounting-assembly", "doors-windows"]
 }, {
   slug: "carpentry",
   name: "Carpentry & Trim",
-  blurb: "Custom carpentry, trim, framing, repairs from a builder who's done it since 16."
+  blurb: "Custom carpentry, trim, framing, repairs from a builder who's done it since 16.",
+  group: "remodels",
+  outcome: "Trim, framing, and custom carpentry built the way a builder would do it for his own house — because that's exactly Cory's background.",
+  whatsIncluded: ["Baseboard, crown molding, and door/window trim", "Custom shelving and built-ins", "Framing repairs and small structural carpentry", "Repairing rotted or damaged wood trim"],
+  whoItsFor: ["Your trim is cracked, water-damaged, or was never finished", "You want custom shelving or built-ins that fit your space exactly", "A previous repair used the wrong wood or doesn't match"],
+  howWeDoIt: ["Measure and match existing trim profiles where possible", "Cut and fit on-site for a tight, clean finish", "Prime and finish edges so wood is protected from humidity", "Walk the finished work with you before we call it done"],
+  gulfCoastNote: "Coastal humidity is hard on untreated wood trim — we prime and seal cut edges so replacement trim doesn't warp or rot the way the original may have.",
+  faqs: [{
+    q: "Can you match my existing trim style?",
+    a: "In most cases, yes — we'll bring samples or match profiles at the hardware store before cutting anything."
+  }, {
+    q: "Do you do larger framing jobs?",
+    a: "We handle repairs and smaller framing projects. For a full structural addition, we'll tell you honestly if that's outside what two of us can safely take on."
+  }],
+  related: ["drywall-paint", "doors-windows", "decks-porches"]
 }, {
   slug: "doors-windows",
   name: "Door & Window Installation",
-  blurb: "New doors hung true, sticking doors fixed, weather-sealed against Gulf humidity."
+  blurb: "New doors hung true, sticking doors fixed, weather-sealed against Gulf humidity.",
+  group: "repairs",
+  outcome: "Doors that actually latch, windows that actually open — hung true and sealed against Gulf humidity, not just patched over.",
+  whatsIncluded: ["Hanging new interior and exterior doors", "Fixing doors that stick, drag, or won't latch", "Repairing or replacing window hardware and screens", "Weatherstripping and sealing around doors and windows"],
+  whoItsFor: ["A door has started sticking or won't close right", "You're replacing an old or damaged exterior door", "Windows are drafty, hard to open, or leaking air"],
+  howWeDoIt: ["Check the frame and hinges before touching the door itself", "Re-hang or adjust so it swings and latches correctly", "Seal and weatherstrip to keep humidity and drafts out", "Test it with you before we leave"],
+  gulfCoastNote: "Humidity swings on the coast make wood doors swell and stick, especially in summer. We adjust and seal with that in mind so the fix actually holds.",
+  faqs: [{
+    q: "Can you match a specific door style?",
+    a: "Yes — bring us a picture or a store link and we'll source something close, or install a door you've already bought."
+  }, {
+    q: "Do you replace window screens too?",
+    a: "Yes, screens and basic hardware repairs are part of this service."
+  }],
+  related: ["caulking-sealing", "carpentry", "storm-prep"]
 }, {
   slug: "drywall-paint",
   name: "Drywall & Painting",
-  blurb: "Patches, texture, interior & exterior painting that lasts in coastal weather."
+  blurb: "Patches, texture, interior & exterior painting that lasts in coastal weather.",
+  group: "remodels",
+  outcome: "Clean patches and paint jobs that actually blend in — and hold up in Gulf Coast humidity instead of bubbling or cracking.",
+  whatsIncluded: ["Drywall patching, from small holes to larger sections", "Texture matching so patches don't stand out", "Interior painting, room by room or whole-house", "Exterior painting rated for coastal sun and moisture"],
+  whoItsFor: ["A hole, crack, or water stain needs patching before painting", "You're refreshing a room or repainting after a repair", "Exterior paint is peeling or fading from sun and salt air"],
+  howWeDoIt: ["Repair and texture-match the drywall first", "Let patches cure properly before priming", "Prime and paint with products suited to the room or exterior exposure", "Clean edges and touch up so it looks intentional, not patched"],
+  gulfCoastNote: "Humidity and salt air break down cheap exterior paint fast. We use products rated for coastal exposure so it doesn't peel again in a year.",
+  faqs: [{
+    q: "Will the patch be visible after painting?",
+    a: "Not if it's texture-matched properly first — that's the step most people skip and regret."
+  }, {
+    q: "Do you supply the paint?",
+    a: "We can pick it up as part of the job, or use paint you've already purchased."
+  }],
+  related: ["carpentry", "caulking-sealing", "kitchen-bath"]
 }, {
   slug: "tile-flooring",
   name: "Tile & Flooring",
-  blurb: "Tile, LVP, and flooring installed and repaired."
+  blurb: "Tile, LVP, and flooring installed and repaired.",
+  group: "remodels",
+  outcome: "Floors that are laid flat, tiled straight, and finished properly — not rushed to hit a price.",
+  whatsIncluded: ["Tile installation and repair (bath, kitchen, entryways)", "LVP (luxury vinyl plank) flooring installation", "Fixing loose, cracked, or uneven tile", "Subfloor prep so new flooring lies flat"],
+  whoItsFor: ["Cracked or loose tile in a bathroom or kitchen", "Old flooring that needs replacing room by room", "A subfloor that's uneven and causing flooring problems"],
+  howWeDoIt: ["Check the subfloor before laying anything new", "Level or repair the base as needed", "Lay tile or plank with proper spacing and adhesive", "Grout, seal, and clean up so it's ready to walk on"],
+  gulfCoastNote: "In bath and kitchen areas, we seal grout lines carefully — that's usually where humidity causes mold to start.",
+  faqs: [{
+    q: "Can you match existing tile?",
+    a: "We'll do our best, but exact discontinued tile matches aren't always possible — we'll be upfront if that's the case."
+  }, {
+    q: "How long before I can walk on new tile?",
+    a: "Typically 24–48 hours depending on adhesive and grout — we'll tell you the exact window for your job."
+  }],
+  related: ["kitchen-bath", "caulking-sealing", "drywall-paint"]
 }, {
   slug: "kitchen-bath",
   name: "Kitchen & Bath Updates",
-  blurb: "Vanities, fixtures, backsplashes, and refreshes; full remodels on request."
+  blurb: "Vanities, fixtures, backsplashes, and refreshes; full remodels on request.",
+  group: "remodels",
+  outcome: "A kitchen or bath that feels updated without a full gut renovation — vanities, fixtures, and finishes done right.",
+  whatsIncluded: ["Vanity and fixture installation or replacement", "Backsplash installation", "Faucet, sink, and toilet replacement", "Small-scale remodels and refreshes"],
+  whoItsFor: ["An outdated vanity, faucet, or fixture needs replacing", "You want a backsplash or small refresh without a full remodel", "You're planning a bigger remodel and want it done by the same two people start to finish"],
+  howWeDoIt: ["Talk through what you want the space to feel like", "Handle plumbing disconnects and reconnects carefully", "Install fixtures and finishes with attention to sealing and moisture areas", "Full remodels are scoped and scheduled honestly, in phases if needed"],
+  gulfCoastNote: "Bathrooms are ground zero for coastal humidity problems — we pay close attention to sealing around vanities, tubs, and showers so mold doesn't get a foothold.",
+  faqs: [{
+    q: "Do you do full kitchen remodels?",
+    a: "Yes, on request — we'll scope it honestly and let you know if any part is better handled by a specialist."
+  }, {
+    q: "Can you work around my schedule if I only have one bathroom?",
+    a: "We'll talk through timing before we start so you're not without a working bathroom longer than expected."
+  }],
+  related: ["tile-flooring", "caulking-sealing", "drywall-paint"]
 }, {
   slug: "caulking-sealing",
   name: "Caulking, Sealing & Moisture Defense",
-  blurb: "Re-caulk, seal, and protect against Gulf Coast humidity, mold, and rot."
+  blurb: "Re-caulk, seal, and protect against Gulf Coast humidity, mold, and rot.",
+  group: "repairs",
+  outcome: "Gaps sealed, moisture blocked, and mold-prone spots treated before they become a bigger — and more expensive — problem.",
+  whatsIncluded: ["Re-caulking tubs, showers, and sinks", "Sealing gaps around windows and doors", "Treating and preventing mold in humidity-prone areas", "Weatherproofing exterior penetrations (pipes, vents, siding gaps)"],
+  whoItsFor: ["Old caulk is cracked, peeling, or growing mold", "You've noticed musty smells or damp spots that won't go away", "You're prepping the house ahead of storm season or a humid summer"],
+  howWeDoIt: ["Remove old, failed caulk completely — not caulk over it", "Clean and treat any mold or mildew underneath", "Apply new sealant rated for wet, humid conditions", "Check nearby areas for the same problem before we leave"],
+  gulfCoastNote: "This is one of the most requested jobs on the coast for a reason — humidity and salt air break down caulk faster here than almost anywhere else.",
+  faqs: [{
+    q: "Can you just caulk over the old stuff?",
+    a: "No — caulking over failed caulk traps moisture underneath and makes mold worse. We remove it first."
+  }, {
+    q: "Do you handle mold remediation?",
+    a: "We treat and prevent surface mold in caulking and sealing areas. Serious mold problems behind walls need a specialist, and we'll tell you honestly if that's what you're dealing with."
+  }],
+  related: ["kitchen-bath", "doors-windows", "storm-prep"]
 }, {
   slug: "decks-porches",
   name: "Decks, Porches & Exterior",
-  blurb: "Deck and porch repair, pressure washing, and exterior fixes built for the coast."
+  blurb: "Deck and porch repair, pressure washing, and exterior fixes built for the coast.",
+  group: "remodels",
+  outcome: "A deck or porch that's safe to stand on and built to handle Gulf Coast sun, rain, and salt air.",
+  whatsIncluded: ["Deck and porch board repair and replacement", "Railing repair for safety", "Pressure washing to restore and protect wood or composite", "General exterior repairs (fascia, soffits, siding fixes)"],
+  whoItsFor: ["Boards are soft, warped, or splintering", "A railing feels loose or unsafe", "Your deck or porch hasn't been cleaned or sealed in years"],
+  howWeDoIt: ["Check the structure underneath, not just the visible boards", "Replace what's damaged and match materials where we can", "Pressure wash and seal to protect against sun and moisture", "Flag anything structural that needs more than a repair"],
+  gulfCoastNote: "Sun, humidity, and salt air are hard on exterior wood — regular pressure washing and sealing goes a long way toward avoiding bigger repairs later.",
+  faqs: [{
+    q: "Is my deck safe or does it need to be replaced?",
+    a: "We'll check the structure honestly and tell you if it's a repair job or something bigger — we won't talk you into work you don't need."
+  }, {
+    q: "Do you pressure wash without a full repair?",
+    a: "Yes, pressure washing and sealing can be done on its own as maintenance."
+  }],
+  related: ["storm-prep", "carpentry", "caulking-sealing"]
 }, {
   slug: "mounting-assembly",
   name: "Mounting & Assembly",
-  blurb: "TV mounting, furniture assembly, shelving, fixtures, the small stuff done fast."
+  blurb: "TV mounting, furniture assembly, shelving, fixtures, the small stuff done fast.",
+  group: "repairs",
+  outcome: "TVs mounted straight and secure, furniture assembled right the first time — the small stuff, off your list fast.",
+  whatsIncluded: ["TV mounting (into wall studs, not just drywall anchors)", "Furniture assembly (flat-pack, shelving, and more)", "Shelving and fixture mounting", "Hanging mirrors, art, and curtain rods securely"],
+  whoItsFor: ["A new TV or furniture piece is still in the box", "You don't trust the wall anchors that came with a shelf", "You want it mounted into studs, not just drywall"],
+  howWeDoIt: ["Find studs and mount into solid framing wherever possible", "Assemble furniture fully, checking it's level and stable", "Manage cables neatly if asked", "Test everything is secure before we leave"],
+  gulfCoastNote: "",
+  faqs: [{
+    q: "Will you mount into drywall if there's no stud?",
+    a: "We'll use the right anchor for the weight and wall type, and tell you honestly if we don't recommend mounting there."
+  }, {
+    q: "Can you assemble furniture I bought online?",
+    a: "Yes — bring us the box and instructions and we'll put it together."
+  }],
+  related: ["general-repairs", "carpentry", "doors-windows"]
 }, {
   slug: "storm-prep",
   name: "Storm Prep & Weatherproofing",
-  blurb: "Pre-season checks, sealing, and reinforcement before hurricane season."
+  blurb: "Pre-season checks, sealing, and reinforcement before hurricane season.",
+  group: "repairs",
+  outcome: "Your home checked, sealed, and reinforced before hurricane season — done ahead of time, not in a panic.",
+  whatsIncluded: ["Pre-season exterior inspection", "Sealing gaps and vulnerable points against wind-driven rain", "Checking and reinforcing loose fixtures, shutters, and fencing", "Basic prep recommendations specific to your property"],
+  whoItsFor: ["You want your home checked before hurricane season starts", "Previous storms have caused leaks or damage you want to prevent this time", "You're new to the Gulf Coast and not sure what to check"],
+  howWeDoIt: ["Walk the exterior with you and flag vulnerable spots", "Seal and reinforce what we can handle directly", "Recommend next steps for anything bigger, like a specialist", "Give you a straight answer on what's urgent versus what can wait"],
+  gulfCoastNote: "We live here too — storm prep isn't theoretical for us. We treat every property like we're getting our own home ready.",
+  faqs: [{
+    q: "How far ahead of hurricane season should I book this?",
+    a: "Earlier is better — we get busier as storm season approaches, so late spring is a good time to start."
+  }, {
+    q: "Do you do storm damage repair too?",
+    a: "For repairs within what a two-person team can safely handle, yes — we'll assess and tell you honestly if it needs a bigger crew."
+  }],
+  related: ["caulking-sealing", "decks-porches", "doors-windows"]
 }];
 const AREAS = [{
   slug: "gulfport",
@@ -864,6 +1021,22 @@ function matchRoute(path) {
 }
 function navigate(path) {
   window.location.hash = "#" + path;
+}
+
+// Simple cross-page hand-off for prefilling /quote from a CTA on another page.
+// Not React state, since navigation is a hash change, not a component mount carrying props.
+let pendingQuotePrefill = null;
+function requestEstimateForService(slug) {
+  pendingQuotePrefill = {
+    service: slug,
+    token: Date.now() + Math.random()
+  };
+  navigate("/quote");
+}
+function consumePendingQuotePrefill() {
+  const p = pendingQuotePrefill;
+  pendingQuotePrefill = null;
+  return p;
 }
 
 /* =========================================================
@@ -1913,7 +2086,7 @@ function FaqItem({
    QUOTE PAGE
    ========================================================= */
 function QuotePage() {
-  const [prefill, setPrefill] = useState(null);
+  const [prefill, setPrefill] = useState(() => consumePendingQuotePrefill());
   const formRef = useRef(null);
   function handleConfirmFromCalculator({
     service,
@@ -2074,27 +2247,10 @@ function ContactPage() {
 /* =========================================================
    SERVICES HUB + DETAIL
    ========================================================= */
-function ServicesHub() {
-  return /*#__PURE__*/React.createElement("main", {
-    className: "page"
-  }, /*#__PURE__*/React.createElement(Section, null, /*#__PURE__*/React.createElement(Breadcrumb, {
-    items: [{
-      to: "/",
-      label: "Home"
-    }, {
-      label: "Services"
-    }]
-  }), /*#__PURE__*/React.createElement("div", {
-    className: "eyebrow"
-  }, "What We Do"), /*#__PURE__*/React.createElement("h1", null, "Our Services"), /*#__PURE__*/React.createElement("p", {
-    className: "lead"
-  }, "Cory and his wife have been doing this since he was 16 \u2014 if it's around the house, there's a good chance we can handle it. If we can't, we'll tell you honestly."), /*#__PURE__*/React.createElement("div", {
-    className: "grid grid-3",
-    style: {
-      marginTop: "32px"
-    }
-  }, SERVICES.map(s => /*#__PURE__*/React.createElement(Link, {
-    key: s.slug,
+function ServiceCard({
+  s
+}) {
+  return /*#__PURE__*/React.createElement(Link, {
     to: `/services/${s.slug}`,
     className: "card-link"
   }, /*#__PURE__*/React.createElement("div", {
@@ -2112,18 +2268,57 @@ function ServicesHub() {
       width: 16,
       height: 16
     }
-  })))))), /*#__PURE__*/React.createElement("div", {
+  }))));
+}
+function ServicesHub() {
+  const groupOrder = ["repairs", "remodels"];
+  return /*#__PURE__*/React.createElement("main", {
+    className: "page"
+  }, /*#__PURE__*/React.createElement(Section, null, /*#__PURE__*/React.createElement(Breadcrumb, {
+    items: [{
+      to: "/",
+      label: "Home"
+    }, {
+      label: "Services"
+    }]
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "eyebrow"
+  }, "What We Do"), /*#__PURE__*/React.createElement("h1", null, "Our Services"), /*#__PURE__*/React.createElement("p", {
+    className: "lead"
+  }, "The owners do the work \u2014 Cory and his wife have been doing this since he was 16, and if it's around the house, there's a good chance we can handle it. If we can't, we'll tell you honestly instead of taking your money anyway."), groupOrder.map((groupKey, idx) => {
+    const groupServices = SERVICES.filter(s => s.group === groupKey);
+    return /*#__PURE__*/React.createElement("div", {
+      key: groupKey,
+      style: {
+        marginTop: idx === 0 ? "40px" : "56px"
+      }
+    }, /*#__PURE__*/React.createElement("h2", {
+      className: "service-group-heading"
+    }, SERVICE_GROUPS[groupKey]), /*#__PURE__*/React.createElement("div", {
+      className: "grid grid-3",
+      style: {
+        marginTop: "24px"
+      }
+    }, groupServices.map(s => /*#__PURE__*/React.createElement(ServiceCard, {
+      key: s.slug,
+      s: s
+    }))));
+  }), /*#__PURE__*/React.createElement("div", {
     className: "placeholder-ctas"
   }, /*#__PURE__*/React.createElement(Link, {
     to: "/quote",
     className: "btn btn-primary"
-  }, "Get a Free Estimate"))));
+  }, "Get a Free Estimate"), /*#__PURE__*/React.createElement("a", {
+    href: BUSINESS_CONFIG.phoneHref,
+    className: "btn btn-outline"
+  }, "Call ", BUSINESS_CONFIG.phone))));
 }
 function ServiceDetail({
   slug
 }) {
   const service = SERVICES.find(s => s.slug === slug);
   if (!service) return /*#__PURE__*/React.createElement(NotFoundRedirect, null);
+  const relatedServices = (service.related || []).map(relSlug => SERVICES.find(s => s.slug === relSlug)).filter(Boolean);
   return /*#__PURE__*/React.createElement("main", {
     className: "page"
   }, /*#__PURE__*/React.createElement(Section, null, /*#__PURE__*/React.createElement(Breadcrumb, {
@@ -2138,25 +2333,130 @@ function ServiceDetail({
     }]
   }), /*#__PURE__*/React.createElement("div", {
     className: "eyebrow"
-  }, "Service"), /*#__PURE__*/React.createElement("h1", null, service.name), /*#__PURE__*/React.createElement("p", {
+  }, SERVICE_GROUPS[service.group]), /*#__PURE__*/React.createElement("h1", null, service.name), /*#__PURE__*/React.createElement("p", {
     className: "lead"
-  }, service.blurb), /*#__PURE__*/React.createElement("p", {
-    className: "hint",
+  }, service.outcome), /*#__PURE__*/React.createElement("div", {
+    className: "trust-line"
+  }, /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement(Icon, {
+    name: "users",
     style: {
-      maxWidth: "600px"
+      width: 16,
+      height: 16
     }
-  }, "Full details, photos, and pricing guidance for this service are on the way. In the meantime, get a free estimate and we'll walk you through it directly."), /*#__PURE__*/React.createElement("div", {
+  }), " Husband & wife owned \u2014 we do the work"), BUSINESS_CONFIG.freeEstimates && /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement(Icon, {
+    name: "check",
+    style: {
+      width: 16,
+      height: 16
+    }
+  }), " Free estimates"), BUSINESS_CONFIG.acceptsCreditCards && /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement(Icon, {
+    name: "card",
+    style: {
+      width: 16,
+      height: 16
+    }
+  }), " Credit cards accepted"), BUSINESS_CONFIG.licensed && /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement(Icon, {
+    name: "check",
+    style: {
+      width: 16,
+      height: 16
+    }
+  }), " Licensed"), BUSINESS_CONFIG.insured && /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement(Icon, {
+    name: "check",
+    style: {
+      width: 16,
+      height: 16
+    }
+  }), " Insured")), /*#__PURE__*/React.createElement("div", {
     className: "placeholder-ctas",
     style: {
-      justifyContent: "flex-start"
+      justifyContent: "flex-start",
+      marginTop: "32px"
     }
-  }, /*#__PURE__*/React.createElement(Link, {
-    to: `/quote`,
-    className: "btn btn-primary"
-  }, "Get a Free Estimate"), /*#__PURE__*/React.createElement("a", {
+  }, /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    className: "btn btn-primary",
+    onClick: () => requestEstimateForService(service.slug)
+  }, "Get a free estimate for ", service.name), /*#__PURE__*/React.createElement("a", {
     href: BUSINESS_CONFIG.phoneHref,
     className: "btn btn-outline"
-  }, "Call ", BUSINESS_CONFIG.phone))));
+  }, "Call ", BUSINESS_CONFIG.phone))), /*#__PURE__*/React.createElement(Section, {
+    className: "bg-sand"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "grid",
+    style: {
+      gridTemplateColumns: "1fr",
+      gap: "48px",
+      maxWidth: "760px"
+    }
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h2", null, "What's Included"), /*#__PURE__*/React.createElement("ul", {
+    className: "included-list"
+  }, service.whatsIncluded.map((item, i) => /*#__PURE__*/React.createElement("li", {
+    key: i
+  }, /*#__PURE__*/React.createElement(Icon, {
+    name: "check"
+  }), item)))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h2", null, "Who It's For"), /*#__PURE__*/React.createElement("ul", {
+    className: "who-list"
+  }, service.whoItsFor.map((item, i) => /*#__PURE__*/React.createElement("li", {
+    key: i
+  }, item)))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h2", null, "How We Do It"), /*#__PURE__*/React.createElement("div", {
+    className: "steps",
+    style: {
+      gridTemplateColumns: "1fr",
+      gap: "20px"
+    }
+  }, service.howWeDoIt.map((step, i) => /*#__PURE__*/React.createElement("div", {
+    className: "step",
+    key: i
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "step-num"
+  }, i + 1), /*#__PURE__*/React.createElement("p", {
+    style: {
+      marginBottom: 0
+    }
+  }, step))))), service.gulfCoastNote && /*#__PURE__*/React.createElement("div", {
+    className: "disclaimer",
+    style: {
+      background: "#EAF6F5",
+      borderColor: "#BFE3E0"
+    }
+  }, /*#__PURE__*/React.createElement("strong", null, "Gulf Coast note:"), " ", service.gulfCoastNote))), /*#__PURE__*/React.createElement(Section, null, /*#__PURE__*/React.createElement("h2", null, "Questions About ", service.name), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: "16px",
+      maxWidth: "720px"
+    }
+  }, service.faqs.map((f, i) => /*#__PURE__*/React.createElement(FaqItem, {
+    key: i,
+    q: f.q,
+    a: f.a
+  })))), relatedServices.length > 0 && /*#__PURE__*/React.createElement(Section, {
+    className: "bg-sand"
+  }, /*#__PURE__*/React.createElement("h2", null, "Related Services"), /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-3",
+    style: {
+      marginTop: "24px"
+    }
+  }, relatedServices.map(s => /*#__PURE__*/React.createElement(ServiceCard, {
+    key: s.slug,
+    s: s
+  })))), /*#__PURE__*/React.createElement("section", {
+    className: "final-cta"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "section"
+  }, /*#__PURE__*/React.createElement("h2", null, "Ready to talk about ", service.name.toLowerCase(), "?"), /*#__PURE__*/React.createElement("p", {
+    className: "lead"
+  }, "Get a free, honest estimate from the owners \u2014 no pressure, no upsell."), /*#__PURE__*/React.createElement("div", {
+    className: "final-cta-actions"
+  }, /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    className: "btn btn-primary",
+    onClick: () => requestEstimateForService(service.slug)
+  }, "Get a Free Estimate"), /*#__PURE__*/React.createElement("a", {
+    href: BUSINESS_CONFIG.phoneHref,
+    className: "btn btn-outline-light"
+  }, /*#__PURE__*/React.createElement(Icon, {
+    name: "phone"
+  }), " Call ", BUSINESS_CONFIG.phone)))));
 }
 
 /* =========================================================
